@@ -1,0 +1,54 @@
+<div class="container mt-4">
+  <!-- Título principal -->
+  <h1 class="text-center mb-4">Gestor de Tareas/Elementos</h1>
+  
+  <!-- Descripción -->
+  <p class="text-center lead">Aplicación simple construida con Angular y Bootstrap.</p>
+
+  <hr class="my-4">
+
+  <!-- Lista de elementos -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-light">
+      <h5 class="card-title mb-0">Lista de Elementos</h5>
+    </div>
+    <div class="card-body">
+      <ul class="list-group list-group-flush">
+        <li *ngFor="let elemento of elementos; let i = index" 
+            class="list-group-item d-flex justify-content-between align-items-center">
+          {{ elemento.nombre }}
+          <button class="btn btn-outline-danger btn-sm" 
+                  (click)="eliminarElemento(i)">
+            ×
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="my-4">
+
+  <!-- Formulario para agregar elementos -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form #elementoForm="ngForm">
+        <div class="mb-3">
+          <label for="nuevoElemento" class="form-label">Escribe un nuevo elemento...</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="nuevoElemento"
+            #nuevoElementoInput
+            placeholder="Ingresa un nuevo elemento">
+        </div>
+        
+        <button 
+          type="button" 
+          class="btn btn-primary"
+          (click)="agregarElemento(nuevoElementoInput.value); nuevoElementoInput.value = ''">
+          Agregar
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
